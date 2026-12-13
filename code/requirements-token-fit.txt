@@ -1,0 +1,2 @@
+# Offline token assessment also requires the documented o200k_base vocabulary.
+tiktoken==0.14.0

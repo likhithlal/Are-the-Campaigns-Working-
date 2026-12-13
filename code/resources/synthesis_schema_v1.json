@@ -1,0 +1,66 @@
+{
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "rationale_facts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "creative": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "ad_id": {
+            "type": "string"
+          },
+          "observation_id": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string",
+            "enum": [
+              "retain_as_reference",
+              "test_as_opening",
+              "test_framing",
+              "apply_authorized_crop",
+              "propose_image_brief",
+              "propose_video_brief",
+              "adapt_peer_composition"
+            ]
+          }
+        },
+        "additionalProperties": false,
+        "required": [
+          "ad_id",
+          "observation_id",
+          "action"
+        ]
+      }
+    },
+    "comparison_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "test_design_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "required": [
+    "case_id",
+    "rationale_facts",
+    "creative",
+    "comparison_ids",
+    "test_design_ids"
+  ]
+}

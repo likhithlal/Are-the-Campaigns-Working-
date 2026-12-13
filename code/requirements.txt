@@ -1,0 +1,2 @@
+# Core schema validation; tested with Python 3.14.4 and jsonschema 4.19.2.
+jsonschema==4.19.2

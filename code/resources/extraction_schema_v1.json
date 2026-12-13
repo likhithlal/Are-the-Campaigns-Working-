@@ -1,0 +1,681 @@
+{
+  "type": "object",
+  "properties": {
+    "case_id": {
+      "type": "string"
+    },
+    "binding_rules_complete": {
+      "type": "boolean"
+    },
+    "entries": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "raw_rules",
+              "objective",
+              "qualifying_event",
+              "measurement_definition",
+              "signed_contribution",
+              "incentive",
+              "incentive_already_included",
+              "scope_cap",
+              "ad_cap",
+              "shared_cap",
+              "capacity",
+              "minimum_evidence",
+              "secondary_threshold",
+              "secondary_window",
+              "aggregation_level",
+              "reservation",
+              "bundle",
+              "eligibility",
+              "creative_approval",
+              "crop",
+              "production_lock",
+              "reference_cohort",
+              "future_test_price",
+              "future_test_sample",
+              "future_test_availability",
+              "future_test_throughput",
+              "future_test_fee",
+              "future_test_deadline",
+              "outcome_stage",
+              "attribution_window",
+              "bounded_audit",
+              "future_test_design",
+              "comparison_design"
+            ]
+          },
+          "binding_key": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "value": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/value"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "applies_to": {
+            "type": "object",
+            "properties": {
+              "case_id": {
+                "type": "string"
+              },
+              "scope_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "ad_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "group_id": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "case_id",
+              "scope_id",
+              "ad_id",
+              "group_id"
+            ],
+            "additionalProperties": false
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "source_id": {
+                  "type": "string"
+                },
+                "field": {
+                  "type": "string"
+                },
+                "quote": {
+                  "type": "string"
+                },
+                "context": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "source_id",
+                "field",
+                "quote",
+                "context"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "numeric_bindings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value_path": {
+                  "type": "string"
+                },
+                "unit": {
+                  "type": "string",
+                  "enum": [
+                    "USD",
+                    "percent",
+                    "count",
+                    "days",
+                    "recipients",
+                    "events",
+                    "boolean",
+                    "text",
+                    "identifier",
+                    "rule",
+                    "compound",
+                    "unknown",
+                    "recipients/day"
+                  ]
+                },
+                "source": {
+                  "type": "object",
+                  "properties": {
+                    "source_id": {
+                      "type": "string"
+                    },
+                    "field": {
+                      "type": "string"
+                    },
+                    "quote": {
+                      "type": "string"
+                    },
+                    "context": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source_id",
+                    "field",
+                    "quote",
+                    "context"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "value_path",
+                "unit",
+                "source"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "resolution": {
+            "type": "string",
+            "enum": [
+              "resolved",
+              "unresolved",
+              "conflicting"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "conflicts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "effective_on": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "published_on": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "binding_key",
+          "value",
+          "applies_to",
+          "sources",
+          "numeric_bindings",
+          "resolution",
+          "explanation",
+          "conflicts",
+          "effective_on",
+          "published_on"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "creative_requirements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "asset_sha256": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "card_position": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "coverage_requirement": {
+            "type": "string",
+            "enum": [
+              "recorded_samples",
+              "full_region",
+              "continuous_window",
+              "audio"
+            ]
+          },
+          "ad_id": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "fine_print",
+              "video_window",
+              "audio",
+              "region",
+              "crop",
+              "image_overview"
+            ]
+          },
+          "start_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "end_ms": {
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "type": "array",
+                "items": {
+                  "type": "integer"
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "observation_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "asset_sha256",
+          "card_position",
+          "coverage_requirement",
+          "ad_id",
+          "kind",
+          "start_ms",
+          "end_ms",
+          "bbox",
+          "observation_ids",
+          "reason",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "unresolved_issues": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "case_id",
+    "binding_rules_complete",
+    "entries",
+    "creative_requirements",
+    "unresolved_issues"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "value": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "decimal"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "integer"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "integer"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "text"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "date"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "boolean"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "null"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "null"
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "array"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/value"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "type": {
+              "type": "string",
+              "enum": [
+                "object"
+              ]
+            },
+            "unit": {
+              "type": "string",
+              "enum": [
+                "USD",
+                "percent",
+                "count",
+                "days",
+                "recipients",
+                "events",
+                "boolean",
+                "text",
+                "identifier",
+                "rule",
+                "compound",
+                "unknown",
+                "recipients/day"
+              ]
+            },
+            "data": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "$ref": "#/$defs/value"
+                  }
+                },
+                "required": [
+                  "name",
+                  "value"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "type",
+            "unit",
+            "data"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

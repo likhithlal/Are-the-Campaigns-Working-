@@ -1,0 +1,3 @@
+# Optional: required only to regenerate media derivatives, not cached-source commands.
+Pillow==13.0.0
+av==19.1.0

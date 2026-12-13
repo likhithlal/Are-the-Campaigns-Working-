@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Portable factual creative observations",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "inspection_version", "view_events", "observations"],
+  "properties": {
+    "schema_version": {"const": "creative-observation-v1"},
+    "inspection_version": {"const": "codex-local-view-v1"},
+    "view_events": {"type": "array", "items": {"type": "object", "required": ["view_event_id", "tool", "artifact_ids", "viewed_file", "viewed_file_sha256", "observed_at_utc"]}},
+    "observations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["observation_id", "asset_sha256", "relative_path", "referencing_ad_ids", "category", "content", "literal_text", "visible_text_language", "status", "limitations", "coverage", "region", "provenance", "cache_key"],
+        "properties": {
+          "observation_id": {"type": "string", "pattern": "^observation_[0-9a-f]{64}$"},
+          "asset_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "relative_path": {"type": "string"},
+          "referencing_ad_ids": {"type": "array", "items": {"type": "string"}},
+          "category": {"enum": ["composition", "visible_text", "visible_text_language"]},
+          "content": {"type": "string"},
+          "literal_text": {"type": ["string", "null"]},
+          "visible_text_language": {"type": ["string", "null"]},
+          "status": {"enum": ["observed", "uncertain", "unavailable", "uninspected"]},
+          "limitations": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+          "coverage": {"type": "object", "required": ["type", "parameters", "artifact_ids"]},
+          "region": {"type": ["object", "null"]},
+          "provenance": {"type": "object", "required": ["method", "inspection_version", "view_event_ids"]},
+          "cache_key": {"type": "string", "pattern": "^[0-9a-f]{64}$"}
+        }
+      }
+    }
+  }
+}

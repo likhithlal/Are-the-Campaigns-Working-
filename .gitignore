@@ -1,0 +1,15 @@
+# Private local configuration. Keep the sanitized template shareable.
+.env
+.env.*
+!.env.example
+
+# Local challenge transcript and generated artifacts.
+/log.txt
+/work/
+/output.csv
+/code.zip
+/chat_transcript.zip
+/agent-trace.zip
+/submission-stage/
+__pycache__/
+*.py[cod]
